@@ -1,0 +1,16 @@
+.lkdrop{outline:calc(3px/var(--s,1)) solid var(--u-sel);outline-offset:calc(-3px/var(--s,1))}
+.lkmark{position:absolute;width:calc(22px/var(--s,1));height:calc(22px/var(--s,1));display:grid;place-items:center;background:#D97706;color:#fff;pointer-events:none;border-radius:calc(4px/var(--s,1));margin:calc(6px/var(--s,1))}
+.lkmark.nopg,.lkmark.gone,.lkmark.none{background:var(--u-danger)}.lkmark svg{width:65%;height:65%}
+#ctxbar .lkc.mod{color:#B45309}#ctxbar .lkc.nopg,#ctxbar .lkc.gone,#ctxbar .lkc.none{color:var(--u-danger)}[data-ui=dark] #ctxbar .lkc.mod{color:#FBBF24}
+#lkbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:44;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:var(--u-panel2);color:var(--u-fg);border:1px solid var(--u-line);border-radius:8px;box-shadow:var(--u-shadow);font-size:12.5px;white-space:nowrap;max-width:calc(100% - 24px)}
+#lkbar span{overflow:hidden;text-overflow:ellipsis}#lkbar svg{width:16px;height:16px;flex:none}
+#p-links .btn.wide{width:100%;justify-content:center;margin-bottom:8px}
+.lkauto{margin:4px 0 12px}.lkr{border-top:1px solid var(--u-line);padding:10px 0 4px}
+.lkh{display:flex;gap:8px;align-items:center;margin-bottom:6px}.lkh>svg{width:18px;height:18px;flex:none;color:var(--u-mute)}.lkh>div{flex:1;min-width:0}.lkh b{display:block;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lkh span{font-size:11.5px;color:var(--u-mute)}
+.lkh.mod>svg,.lkh.mod span{color:#B45309}[data-ui=dark] .lkh.mod>svg,[data-ui=dark] .lkh.mod span{color:#FBBF24}.lkf em.bad,.lkh.nopg>svg,.lkh.nopg span,.lkh.gone>svg,.lkh.gone span,.lkh.none>svg,.lkh.none span{color:var(--u-danger)}
+.lkh .ib{width:28px;height:28px;border:0;background:none;color:var(--u-mute);border-radius:6px;cursor:pointer;display:grid;place-items:center}.lkh .ib:hover{background:var(--u-hover)}.lkh .ib svg{width:16px;height:16px}
+.lkf{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.lkf button{display:flex;align-items:center;gap:8px;height:34px;padding:0 6px;border:0;border-radius:6px;background:none;color:var(--u-fg);font-size:12px;cursor:pointer;text-align:left}.lkf button:hover{background:var(--u-hover)}.lkf button.on{background:var(--u-inline)}
+.lkf img{width:34px;height:24px;object-fit:contain;background:#fff;border:1px solid var(--u-line);flex:none}.lkf span{flex:1}.lkf em{font-style:normal;color:var(--u-mute);font-size:11.5px;font-variant-numeric:tabular-nums}
+.lkdlg h3{display:flex;gap:8px;align-items:center}.lkdlg h3 svg{width:18px;height:18px}.lkopt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px;font-size:12.5px}.lkopt>label:first-child{display:flex;align-items:center;gap:8px}.lkopt .sel{width:auto}
+#insp #p-links,#left #p-links{padding:12px}#p-links .lkauto{align-items:flex-start;line-height:1.35}
+#rtabs:has([data-t=links]:not([style*=none])){gap:0;padding-left:4px}#rtabs:has([data-t=links]:not([style*=none])) button[data-t]{padding:0 5px;flex:0 0 auto;max-width:none}#rtabs:has([data-t=links]:not([style*=none])) button[data-t] span{overflow:visible;letter-spacing:-.01em}

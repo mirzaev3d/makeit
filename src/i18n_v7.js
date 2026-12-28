@@ -1,0 +1,24 @@
+(function(){
+const X = {
+orgDelUsed:["Delete {n} file(s)? They are used {u} time(s) — those frames will become empty.","Удалить файлов: {n}? Они используются {u} раз — эти рамки станут пустыми."],orgDel:["Delete {n} file(s) from the project?","Удалить файлов из проекта: {n}?"],orgDeleted:["{n} deleted","Удалено: {n}"],
+orgFolderName:["Folder name","Имя папки"],orgFolder:["Folder","Папка"],orgMoved:["{n} moved","Перемещено: {n}"],orgDelFolder:["Delete folder “{f}”? Images stay in the project.","Удалить папку «{f}»? Изображения останутся в проекте."],
+orgSettings:["Import settings","Настройки импорта"],org_all:["All","Все"],org_none:["Unsorted","Без папки"],org_unused:["Unused","Не используются"],org_lib:["Built-in","Встроенные"],orgNewFolder:["New folder","Новая папка"],orgSearch:["Search by name","Поиск по имени"],
+org_new:["Newest","Новые"],org_old:["Oldest","Старые"],org_name:["Name","Имя"],org_size:["Size","Размер"],orgSelected:["selected","выбрано"],orgMove:["Move to","Переместить"],orgClearSel:["Clear selection","Снять выделение"],
+orgDelUnused:["Delete {n} unused","Удалить неиспользуемые ({n})"],orgEmpty:["Nothing here yet. Drag images onto a folder to sort them.","Здесь пока пусто. Перетащите изображения на папку."],orgNone:["Upload images or drop files here.","Загрузите изображения или перетащите файлы."],
+orgHint:["Click to place · Shift/Ctrl-click to select · drag onto a folder to move · right-click for more. The green dot means the image is used.","Клик — вставить · Shift/Ctrl — выбрать · перетащите на папку · правый клик — меню. Зелёная точка — изображение используется."],
+orgUsed:["Used {n}×","Используется {n}×"],orgUnusedOne:["Not used","Не используется"],orgInsert:["Place","Вставить"],orgSelect:["Select","Выбрать"],orgUnselect:["Unselect","Снять выбор"],rename:["Rename","Переименовать"],
+maps:["Maps","Карты"],mapNavigator:["Navigate map…","Навигатор карты…"],mapClickPin:["Click adds a marker","Клик добавляет метку"],mapClearPins:["Clear markers","Убрать метки"],mapUseView:["Use this view","Использовать вид"],
+mapNavEmbed:["This provider is shown live in the presentation; here you pick the centre, zoom and markers on a preview map.","Этот провайдер показывается вживую в презентации; здесь выбираются центр, масштаб и метки."],
+mapType:["Map type","Тип карты"],mt_map:["Map","Схема"],mt_sat:["Satellite","Спутник"],mt_hyb:["Hybrid","Гибрид"],mt_ter:["Terrain","Рельеф"],mapTitle:["Caption","Подпись"],mapMarkers:["Markers","Метки"],mapCenterHere:["Centre here","Центрировать"],mapAddPin:["Marker at centre","Метка в центре"],
+mapHint_tiles:["Drag or scroll the map in the presentation; double-click it here to open the navigator.","В презентации карту можно двигать и масштабировать; двойной клик здесь открывает навигатор."],
+mapHint_embed:["Live Google / Yandex map in preview and exported HTML (needs internet). PDF and images use a similar satellite or street map.","Живая карта Google / Яндекс в просмотре и HTML (нужен интернет). PDF и картинки используют похожую спутниковую или обычную карту."],
+mapHint_2gis:["With a MapGL key the map is live 2D/3D; without it a static 2GIS image is used.","С ключом MapGL карта живая 2D/3D; без него — статичное изображение 2GIS."],
+mapAnim:["Map animation","Анимация карты"],ma_none:["None","Нет"],ma_zoomIn:["Slow zoom in","Медленное приближение"],ma_zoomOut:["Slow zoom out","Медленное отдаление"],ma_kenburns:["Ken Burns","Кен Бёрнс"],ma_panL:["Pan left","Панорама влево"],ma_panR:["Pan right","Панорама вправо"],ma_panU:["Pan up","Панорама вверх"],ma_panD:["Pan down","Панорама вниз"],ma_swing:["Swing","Покачивание"],ma_orbit:["Orbit","Облёт"],ma_dive:["Dive","Пикирование"],
+mapLoop:["Repeat","Повтор"],ml_once:["Once","Один раз"],ml_loop:["Loop","Цикл"],ml_alt:["Back & forth","Туда-обратно"],easing:["Easing","Сглаживание"],delay:["Delay","Задержка"],mapAnimHint:["Starts after the map appears. Dragging the map stops it.","Начинается после появления карты. Перетаскивание карты останавливает её."],
+dockEmpty:["Drag a tab here","Перетащите сюда вкладку"],dockLeft:["left","слева"],dockRight:["right","справа"],dockMoveTo:["Move tab to the {p} panel","Переместить вкладку в панель {p}"],dockReset:["Reset panel layout","Сбросить расположение панелей"],dockResetDone:["Panel layout reset","Панели сброшены"],
+dockHide:["Hide tab","Скрыть вкладку"],dockMenu:["Tabs and panel","Вкладки и панель"],dockPanels:["Panels and tabs","Панели и вкладки"],dockDragTip:["Drag to move between panels","Перетащите в другую панель"],toggleStrip:["Page strip","Лента страниц"],
+pdfLayers:["Layers","Слои"],pl_flat:["Flattened","Одним слоем"],pl_layers:["Each element a layer","Каждый элемент — слой"],pl_bg:["Background","Фон"],pl_master:["Master","Мастер"],pptAnimL:["Animations","Анимации"],page:["Page","Страница"],
+fx2_pdfL:["",""]
+};
+for (const k in X){ const [en, ru] = X[k]; window.MKL[k] = [en, ru, en]; }
+})();

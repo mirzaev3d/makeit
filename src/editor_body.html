@@ -1,0 +1,59 @@
+<body>
+<div id="app">
+  <header id="menubar">
+    <div class="logo">{{logosvg}}<span>MakeIt</span></div>
+    <button class="mb" data-menu="file"></button><button class="mb" data-menu="edit"></button><button class="mb" data-menu="insert"></button>
+    <button class="mb" data-menu="object"></button><button class="mb" data-menu="page"></button><button class="mb" data-menu="view"></button><button class="mb" data-menu="window"></button><button class="mb" data-menu="help"></button>
+    <input id="title" spellcheck="false"><i id="dirtyDot"></i>
+    <div class="modesw"><button data-mode="edit" class="on"></button><button data-mode="preview"></button></div>
+    <button class="btn" id="bSave"></button><button class="btn" id="bPresent"></button>
+    <button class="btn pri" id="bExport"></button><i class="hsep"></i><button class="tb" id="bUI"></button>
+  </header>
+  <div id="toolbar"></div>
+  <nav id="tools"></nav>
+  <aside id="left">
+    <div class="tabs" id="ltabs"><button data-t="pages" class="on"></button><button data-t="layers"></button><button data-t="insert"></button><button data-t="images"></button><button data-t="ai"></button></div>
+    <div class="pane on" id="p-pages"></div><div class="pane" id="p-layers"></div><div class="pane" id="p-insert"></div><div class="pane" id="p-images"></div><div class="pane" id="p-ai"></div>
+  </aside>
+  <main id="work">
+    <div id="corner"></div><canvas id="rulerX"></canvas><canvas id="rulerY"></canvas>
+    <div id="viewport"><div id="scroller"><div id="canvas"><div class="mk-stage" id="stage"></div><div id="gridL"></div><div id="guideL"></div><div id="overlay"></div></div></div></div>
+    <div id="preview"></div>
+  </main>
+  <aside id="insp">
+    <div class="tabs" id="rtabs"><button data-t="design" class="on"></button><button data-t="motion"></button><button data-t="docu"></button><button data-t="links"></button></div>
+    <div class="pane on" id="p-design"></div><div class="pane" id="p-motion"></div><div class="pane" id="p-docu"></div><div class="pane" id="p-links"></div>
+  </aside>
+  <footer id="status"></footer>
+</div>
+<div id="fmt"></div>
+<div id="start"><div class="box"><div class="sl" id="startL"></div><div class="sr" id="startR"></div></div></div>
+<div id="present"></div>
+<div id="dlg"><div class="box"></div></div>
+<div id="busy"><div class="box"><div id="busyT"></div><div class="tr"><i id="busyB"></i></div></div></div>
+<div id="toast"></div><div id="tip"></div><div id="rend"></div>
+<input type="file" id="fImg" accept="image/*" multiple hidden>
+<input type="file" id="fOpen" accept=".json,.html,.htm,application/json,text/html" hidden>
+<script id="library" type="application/json">{{library}}</script>
+<script id="project" type="application/json">{{project}}</script>
+<script id="js-core">{{core}}</script>
+<script id="js-player">{{player}}</script>
+<script id="js-h2i">{{htmltoimage}}</script>
+<script id="js-jspdf">{{jspdf}}</script>
+<script id="js-pdf">{{pdfjs}}</script>
+<script id="js-pdfworker" type="text/x-worker">{{pdfworker}}</script>
+<script id="js-pptx">{{pptxgen}}</script>
+<script id="js-jszip">{{jszip}}</script>
+<script id="logo-src" type="text/plain">{{logo256}}</script>
+<script id="js-three" type="text/x-lib">{{three}}</script>
+<script id="js-3d">{{rt3d}}</script>
+<script id="ri-icons" type="application/json">{{riicons}}</script>
+<script type="text/plain" id="d2-notice">{{d2lic}}</script>
+<script type="text/plain" id="d2-st">{{d2st}}</script>
+<script type="text/plain" id="d2-va">{{d2va}}</script>
+<script type="text/plain" id="d2-px">{{d2px}}</script>
+<script type="text/plain" id="d2-sl">{{d2sl}}</script>
+<script type="text/plain" id="d2-sb">{{d2sb}}</script>
+<script id="js-editor">{{editor}}</script>
+</body>
+</html>
