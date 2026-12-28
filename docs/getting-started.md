@@ -24,7 +24,7 @@ The start window opens with the program. To open it later, choose **File → New
 
 Sizes can be in pixels, millimetres, centimetres, metres, inches or points.
 
-**Start from a template.** There are 25, in three groups: presentations, documents and print, and social. Click one to open it. To use a template at a different size, tick **Open templates at this size**. To use different colours and fonts, pick one with **All 55 themes** first.
+**Start from a template.** There are 32, in three groups: presentations, documents and print, and social. **Nuxt style** shows the seven presentations that follow the look of Nuxt UI: SaaS product, dashboard report, launch landing, guide, portfolio, changelog and AI assistant. Click one to open it. To use a template at a different size, tick **Open templates at this size**. To use different colours and fonts, pick one with **All 58 themes** first.
 
 **Start from something you have.**
 
@@ -56,7 +56,8 @@ An **interactive HTML** export opens as a presentation when you double-click it.
 
 ## Change the look of the program
 
-- **Colours**: **Window → White**, **Black** or **My colours**. **Your colours…** sets the colours yourself.
+- **Colours**: **Window → Light**, **Dark** or **My colours**. The sun or moon button at the top right opens the **Interface** window: for the light and dark themes choose the main colour, the greys and the corner size. **My colours** sets any colour yourself.
+- **Search commands**: `Ctrl+K` finds any menu command, page or template by name.
 - **Language**: **Window → Interface language**, English or Russian.
 - **Size**: **View → Interface size**, from 80% to 150%.
 

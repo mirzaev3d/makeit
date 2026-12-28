@@ -109,7 +109,7 @@ Choose **File → Page size and units…** to change the size after you have sta
 
 ![The theme gallery](images/themes.jpg)
 
-A theme sets the colours and fonts of the whole document. Choose one from **Page design** in the toolbar, or open **Page → Themes…** to see all 55 with previews.
+A theme sets the colours and fonts of the whole document. Choose one from **Page design** in the toolbar, or open **Page → Themes…** to see all 58 with previews.
 
 - Colours picked from the theme palette change when you change the theme. Colours you set by hand stay as they are.
 - In the **Document** tab you can edit each theme colour and choose the heading and body fonts.

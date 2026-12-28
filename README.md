@@ -19,7 +19,7 @@ The [user guide](docs/README.md) covers every panel and tool.
 
 | Area | Included |
 |---|---|
-| Pages | 25 templates, 55 themes, screen, print, large-format and social sizes, 6 units, master page, rulers, guides, column grid |
+| Pages | 32 templates, 58 themes, screen, print, large-format and social sizes, 6 units, master page, rulers, guides, column grid |
 | Elements | Text, buttons, shapes, pen and pencil paths, images, video, audio, tables, charts, counters, 16 galleries, before/after, maps, 3D models, widgets |
 | Icons and fonts | 10,361 icons and 1,000 stickers built in, 6 built-in font families, plus the Google Fonts catalogue online |
 | Motion | 59 entrance animations, 18 looping effects, 20 page transitions, 14 slide navigation designs |

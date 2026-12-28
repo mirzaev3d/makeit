@@ -5,9 +5,9 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome'); c=await b.new_context(viewport={'width':1440,'height':860}); g=await c.new_page(); errs=[]; g.on('pageerror',lambda e: errs.append((e.stack or str(e))[:300]))
         await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await g.wait_for_timeout(1500); await g.screenshot(path='qa/32_start.png'); print('templates',await g.evaluate('__mk.DOC_TEMPLATES.length'))
-        await g.click('.tc >> nth=2'); await g.wait_for_timeout(700); await g.screenshot(path='qa/32_ed.png')
+        await g.click('.tc >> nth=9'); await g.wait_for_timeout(700); await g.screenshot(path='qa/32_ed.png')
         for l,i in [('en',0),('ru',1),('uz',2)]:
-            await g.evaluate(f"__mk.loadDoc(__mk.DOC_TEMPLATES[{i}].make())")
+            await g.evaluate(f"__mk.loadDoc(__mk.DOC_TEMPLATES[{i+7}].make())")
             for k in range(11):
                 await g.evaluate(f"__mk.goPage({k})"); await g.wait_for_timeout(60)
                 # text overflow check

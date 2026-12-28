@@ -7,7 +7,7 @@ async def main():
     async with async_playwright() as p:
       try:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome'); c=await b.new_context(viewport={'width':1440,'height':860}); g=await c.new_page(); errs=[]; g.on('pageerror',lambda e: errs.append((e.stack or str(e))[:300])); g.on('console',lambda m: errs.append(m.text[:200]) if m.type in('error','warning') else None); E=g.evaluate; W=g.wait_for_timeout
-        await c.add_init_script("window.wr=async(b64,n='plan.pdf')=>{const r=await navigator.storage.getDirectory(),h=await r.getFileHandle(n,{create:true}),w=await h.createWritable();await w.write(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)));await w.close();return h};window.showOpenFilePicker=async()=>[window.H]"); await g.goto('http://127.0.0.1:8765/MakeIt.html'); await W(1500); await g.click('.tc >> nth=5'); await W(600)
+        await c.add_init_script("window.wr=async(b64,n='plan.pdf')=>{const r=await navigator.storage.getDirectory(),h=await r.getFileHandle(n,{create:true}),w=await h.createWritable();await w.write(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)));await w.close();return h};window.showOpenFilePicker=async()=>[window.H]"); await g.goto('http://127.0.0.1:8765/MakeIt.html'); await W(1500); await g.click('.tc >> nth=12'); await W(600)
         await E("async b=>{window.H=await wr(b)}",B('/tmp/v1.pdf'))
         info="[...__mk.doc.pages[0].elements].filter(e=>e.pdf).map(e=>[e.type,e.x,e.w,e.h,e.fit,e.pdf.page+'/'+e.pdf.pages,__v12.lkState(e),e.asset])"
         # one image frame via file menu command
@@ -33,7 +33,7 @@ async def main():
         print('ERR',errs[:6])
         # file:// without the picker API: a saved copy
         c=await b.new_context(viewport={'width':1440,'height':860}); g=await c.new_page(); e2=[]; g.on('pageerror',lambda e: e2.append((e.stack or str(e))[:300])); E=g.evaluate; W=g.wait_for_timeout
-        await c.add_init_script("delete window.showOpenFilePicker; delete Window.prototype.showOpenFilePicker"); await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1500); await g.click('.tc >> nth=5'); await W(600)
+        await c.add_init_script("delete window.showOpenFilePicker; delete Window.prototype.showOpenFilePicker"); await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1500); await g.click('.tc >> nth=12'); await W(600)
         id0=await E("__mk.doc.pages[0].elements.find(e=>e.type==='image').id"); await E(f"__mk.setSel(['{id0}'])"); await W(200)
         # drop on the frame
         dt=await E("""async b=>{const d=new DataTransfer();d.items.add(new File([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],'one.pdf',{type:'application/pdf',lastModified:5}));const n=document.querySelector('#stage .el[data-id="'+__mk.sel[0]+'"]'),r=n.getBoundingClientRect(),o={bubbles:true,cancelable:true,dataTransfer:d,clientX:r.x+r.width/2,clientY:r.y+r.height/2};n.dispatchEvent(new DragEvent('dragover',o));n.dispatchEvent(new DragEvent('drop',o))}""",B('/tmp/one.pdf')); await W(1500); print('drop',await E(info)); await g.screenshot(path='qa/38_drop.png')

@@ -11,7 +11,7 @@ async def main():
                 if md=='offline' or (md=='script' and rt.request.resource_type!='script') : return await rt.abort()
                 await rt.fulfill(path=ROOT+'/node_modules/react-icons/'+u.split('react-icons@5/')[1],headers={'access-control-allow-origin':'*','content-type':'application/javascript'})
             await c.route('**/react-icons@5/**',r)
-            await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1000); await g.click('.tc >> nth=5'); await W(400)
+            await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1000); await g.click('.tc >> nth=12'); await W(400)
             await E("__mk.setSel([__mk.doc.pages[0].elements.find(e=>e.type=='image').id])"); await g.click('[data-q=repl]'); await g.click('[data-tb=icon]'); await W(200)
             N=lambda: E("document.querySelectorAll('.rpi button').length")
             n0=await N(); await E("document.querySelector('#rpG').scrollTop=1e5"); await W(150); print(md,'all',n0,'after scroll',await N())

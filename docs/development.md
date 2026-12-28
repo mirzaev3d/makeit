@@ -27,7 +27,7 @@ python3 src/build.py        # writes dist/MakeIt.html
 
 `build.py` fills the `{{...}}` placeholders in `editor_body.html` and writes one file. All editor modules run inside **one function**, joined in this order:
 
-`editor.js` → `editor_ext` → `editor_tpl` → `editor_v3` … `editor_v9` → `editor_ai` → `editor_v10` → `editor_decks` → `editor_v11` → `editor_v12`
+`editor.js` → `editor_ext` → `editor_tpl` → `editor_v3` … `editor_v9` → `editor_ai` → `editor_v10` → `editor_decks` → `editor_v11` → `editor_v12` → `editor_v13`
 
 This has three consequences:
 
@@ -57,6 +57,7 @@ This has three consequences:
 | `editor_decks.js` | The MakeIt presentation template |
 | `editor_v11.js` | Google Fonts, theme gallery, icon and sticker library |
 | `editor_v12.js` | Linked PDF files and the Links panel |
+| `editor_v13.js`, `nuxt.css` | Interface colours after Nuxt UI, command palette, Nuxt style templates |
 | `i18n*.js` | Interface text |
 
 ## Document format
@@ -100,9 +101,10 @@ python3 qa38.py
 | `qa36`, `qa37` | Theme gallery, fonts, icon library |
 | `qa38` | Linked PDF: place, update, undo, reopen, relink |
 | `qa41` | Automatic draft, chart kinds in PowerPoint export |
+| `qa42` | Nuxt style templates, interface colours, command palette |
 | `qa40` | Russian dark interface, permissions, Replace with a PDF |
 
-These scripts print results and save screenshots to `tests/qa/`. Except for `qa41`, they exit with code 0 even when something looks wrong, so read the output. An empty list `[]` means no page errors. Look at the screenshots too.
+These scripts print results and save screenshots to `tests/qa/`. Except for `qa41` and `qa42`, they exit with code 0 even when something looks wrong, so read the output. An empty list `[]` means no page errors. Look at the screenshots too.
 
 To retake the pictures in this guide, run `python3 tools/screenshots.py`.
 

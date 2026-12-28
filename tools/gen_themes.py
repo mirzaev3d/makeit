@@ -1,4 +1,4 @@
-# 40 page themes: seeds -> full light/dark palettes with checked contrast. Writes themes40.json
+# 43 page themes: seeds -> full light/dark palettes with checked contrast. Writes themes40.json
 import json
 GF={x[0]:x for x in json.load(open('gfonts.json'))}; FB=['sans-serif','serif','sans-serif','cursive','monospace']
 BI={'Inter':'inter','Playfair Display':'playfair','Unbounded':'unbounded','Montserrat':'montserrat','Lora':'lora','Manrope':'manrope'}
@@ -79,7 +79,13 @@ add(M,'poster','Poster Red','Oswald','Golos Text','#A51B0B','#FFF6EE','#FFE08A',
 add(M,'arcade','Arcade','Russo One','Exo 2','#EDE9FF','#1A1040','#6A1BFF','#00B39A')
 add(M,'bubble','Bubble','Comfortaa','Nunito','#FFF0F6','#3A1030','#C7257D','#4B7BEC')
 add(M,'electric','Electric Blue','Rubik Mono One','Onest','#0F27DB','#FFFFFF','#D8FF3E','#FF8AD4',mode='d',inv='#0A0F2E')
-assert len(T)==40
+# three themes after Nuxt UI: green on slate, lime on zinc, blue on slate. The values are set by hand
+KEYS='bg surface surface2 text text2 text3 accent onAccent inv onInv onInv2 invAccent line accent2'.split()
+def fixed(k,name,l,d): T.append((k,dict(name=name,cat='nuxt',head='inter',body='inter',light=dict(zip(KEYS,l.split())),dark=dict(zip(KEYS,d.split())))))
+fixed('nxmint','Mint Slate','#FFFFFF #F8FAFC #F1F5F9 #0F172A #475569 #64748B #007F45 #FFFFFF #0F172A #FFFFFF #94A3B8 #00DC82 #E2E8F0 #2563EB','#0F172A #151F35 #1E293B #F8FAFC #A3B1C6 #7C8BA1 #00DC82 #0F172A #F8FAFC #0F172A #475569 #007F45 #2A374C #60A5FA')
+fixed('nxvolt','Volt Zinc','#FFFFFF #FAFAFA #F4F4F5 #09090B #52525B #71717A #4D7C0F #FFFFFF #09090B #FFFFFF #A1A1AA #A3E635 #E4E4E7 #0369A1','#09090B #121214 #1D1D20 #FAFAFA #A1A1AA #7F7F89 #BEF264 #09090B #FAFAFA #09090B #52525B #4D7C0F #2A2A2E #38BDF8')
+fixed('nxsky','Sky Slate','#FFFFFF #F8FAFC #F1F5F9 #0F172A #475569 #64748B #1D4ED8 #FFFFFF #0F172A #FFFFFF #94A3B8 #60A5FA #E2E8F0 #007F45','#020617 #0A1122 #141E33 #F8FAFC #9FB0C8 #74849C #60A5FA #020617 #F8FAFC #020617 #475569 #1D4ED8 #1F2B42 #34D399')
+assert len(T)==43
 bad=0
 for k,t in T:
     for m in ('light','dark'):

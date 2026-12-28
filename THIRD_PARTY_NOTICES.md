@@ -13,6 +13,10 @@
 | [pptxgenjs](https://github.com/gitbrent/PptxGenJS) | 3.12.0 | MIT |
 | [three](https://github.com/mrdoob/three.js) | 0.147.0 | MIT |
 
+## Design references
+
+The interface and the Nuxt style templates follow the look of [Nuxt UI](https://ui.nuxt.com) (MIT). No Nuxt UI code, logos or pictures are included. MakeIt is not affiliated with Nuxt.
+
 ## Fonts
 
 | Font | Package version | License |

@@ -1,0 +1,41 @@
+/* ===== Interface after Nuxt UI: tinted greys, one main colour, thin rings, soft active states =====
+   --u-r is the base corner size, as --ui-radius in Nuxt UI; editor_v13.js sets it */
+:root{--u-r:4px;--rs:calc(var(--u-r)*1.5);--rd:calc(var(--u-r)*2);--rl:calc(var(--u-r)*3);--u-soft:color-mix(in srgb,var(--u-acc) 10%,var(--u-panel));--u-softl:color-mix(in srgb,var(--u-acc) 28%,var(--u-panel))}
+:focus-visible{outline:2px solid var(--u-acc);outline-offset:1px}
+.logo svg{color:var(--u-acc)}
+/* the main colour is solid only on the main action of a view; everything that is switched on is soft */
+.chip.on,.chip.on:hover,.pb.on,.icp button.on,.aip button.on,#ctxbar .cb.on{background:var(--u-soft);border-color:var(--u-softl);color:var(--u-acc)}
+#tools button.on,#toolbar .tb.on{background:var(--u-soft)!important;color:var(--u-acc)!important}#tools button.on svg{color:var(--u-acc)}
+.tabs button.on{background:var(--u-soft);color:var(--u-acc)}
+.menu .mi.chk .ic{color:var(--u-acc)}
+.xf button.on,.ils button.on,.fpl button.on{background:var(--u-soft);color:var(--u-acc)}
+.btn{box-shadow:none}.btn:active,.pb:active,.chip:active{background:var(--u-inline)}.btn.pri:active{background:color-mix(in srgb,var(--u-acc) 80%,var(--u-panel))}
+#sAI{background:var(--u-soft);border-color:var(--u-softl);color:var(--u-acc)!important}#sAI:hover{background:color-mix(in srgb,var(--u-acc) 16%,var(--u-panel))}
+/* fields */
+.in-n,.in-t,.in-s,textarea.in-a,.tin,select.sel,.qf input,.urlrow input,.cust input{box-shadow:none}
+.in-n:focus,.in-t:focus,.in-s:focus,textarea.in-a:focus,.tin:focus,select.sel:focus,.qf input:focus,.urlrow input:focus,#title:focus{border-color:var(--u-acc);box-shadow:inset 0 0 0 1px var(--u-acc)}
+input[type=range]::-webkit-slider-thumb{border:2px solid var(--u-acc);background:var(--u-panel);box-shadow:none}
+/* cards */
+.pgi.on .th,.pgi.on:hover .th,.psi.on,.povi.on{outline-color:var(--u-acc)}
+.mt.on,.thcard.on .thp{border-color:var(--u-acc)}.mt.on{background:var(--u-soft);box-shadow:inset 0 0 0 1px var(--u-acc)}.thcard.on .thp{box-shadow:0 0 0 2px var(--u-panel),0 0 0 4px var(--u-acc)}
+.tc:hover .tt{outline-color:var(--u-acc);transform:none}.tc .tt{box-shadow:0 0 0 1px var(--u-line)}
+.cont{background:var(--u-soft);border:1px solid var(--u-softl)}
+#tip{background:var(--u-panel2);color:var(--u-fg);border:1px solid var(--u-line);box-shadow:var(--u-shadow)}
+#dlg{background:color-mix(in srgb,var(--u-canvas) 75%,transparent)}
+/* interface popover */
+.uit+.npw{margin-top:14px}
+.npw{padding:0 0 12px}.npw>label{display:block;font-size:12px;font-weight:500;margin:0 0 7px}.npw>div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.npw.w5>div{grid-template-columns:repeat(5,1fr)}
+.npw button{height:28px;border-radius:var(--rs);border:1px solid var(--u-line);display:grid;place-items:center;color:var(--u-fg);font-size:11.5px;font-weight:500;background:var(--u-panel2)}.npw button:hover{background:var(--u-hover)}.npw button.on{border-color:var(--u-acc);background:var(--u-soft)}
+.npw i{width:14px;height:14px;border-radius:50%;display:block}
+/* command palette */
+#cmdk{position:fixed;inset:0;z-index:9500;background:color-mix(in srgb,var(--u-canvas) 75%,transparent);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;font-family:var(--f-ui);color:var(--u-fg)}
+.ckb{width:min(620px,100%);max-height:min(520px,76vh);display:flex;flex-direction:column;background:var(--u-panel);border:1px solid var(--u-line);border-radius:var(--rl);box-shadow:var(--u-shadow);overflow:hidden;zoom:var(--uz,1)}
+.ckh{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--u-line);flex:none}.ckh svg{width:18px;height:18px;color:var(--u-mute);flex:none}
+.ckh input{flex:1;min-width:0;height:48px;border:0;outline:0;background:none;color:var(--u-fg);font:400 15px var(--f-ui)}.ckh input::placeholder{color:var(--u-mute)}
+.ckl{overflow:auto;padding:4px 6px 8px;flex:1}.ckl h4{margin:0;padding:10px 8px 5px;font-size:11.5px;font-weight:600;color:var(--u-fg)}
+.cki{display:flex;align-items:center;gap:10px;min-height:34px;padding:4px 8px;border-radius:var(--rs);font-size:13px;cursor:pointer}.cki.hl{background:var(--u-hover)}.cki svg{width:17px;height:17px;flex:none;color:var(--u-mute)}.cki.hl svg{color:var(--u-acc)}.cki .sp{width:17px;flex:none}.cki .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cki .nm em{font-style:normal;color:var(--u-mute)}
+.cki.dis{opacity:.45;cursor:default}#cmdk kbd{font-size:11px;padding:2px 5px;color:var(--u-mute)}
+.cke{padding:36px 16px;text-align:center;color:var(--u-mute);font-size:13px}
+.ckf{display:flex;gap:16px;padding:8px 14px;border-top:1px solid var(--u-line);font-size:11.5px;color:var(--u-mute);flex:none}.ckf span{display:flex;gap:6px;align-items:center}
+#bCmd{display:inline-flex;align-items:center;gap:8px;color:var(--u-mute)}#bCmd svg{width:15px;height:15px}#bCmd kbd{font-size:10.5px;padding:1px 5px}
+@media(max-width:1180px){#bCmd kbd{display:none}}

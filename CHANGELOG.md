@@ -2,6 +2,24 @@
 
 Notable changes to MakeIt. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Seven presentation templates in the style of Nuxt UI, 40 pages in English and Russian, and a **Nuxt style** filter on the start screen
+- Eight page layouts: hero, feature grid, plans, questions, key figures, changelog, roadmap board and chat
+- Three themes: Mint Slate, Volt Zinc and Sky Slate
+- Command search with `Ctrl+K` for menu commands, pages and templates
+- Main colour, greys and corner size for the light and dark interface
+
+### Changed
+
+- The interface follows the look of Nuxt UI. Only the main action of a view is solid; switched-on controls use a soft tint
+
+### Fixed
+
+- Coloured words and button labels were drawn too small in template previews
+
 ## [1.0.0] - 2026-12-28
 
 First release.

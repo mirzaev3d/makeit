@@ -4,9 +4,9 @@ from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path='/usr/bin/google-chrome'); c=await b.new_context(viewport={'width':1440,'height':860},accept_downloads=True); g=await c.new_page(); errs=[]; g.on('pageerror',lambda e: errs.append((e.stack or str(e))[:400])); E=g.evaluate; W=g.wait_for_timeout
-        await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1200); await g.click('.tc >> nth=2'); await W(400)
+        await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1200); await g.click('.tc >> nth=9'); await W(400)
         await E("__v10.setUITheme('sand');__v10.setUIC('acc','#2563EB')"); await g.reload(); await W(1200); print('persist',await E("[document.documentElement.style.getPropertyValue('--u-acc'),localStorage.getItem('makeit-ui')]"))
-        await g.click('.tc >> nth=2'); await W(500)
+        await g.click('.tc >> nth=9'); await W(500)
         print('tool',await E("(()=>{const s=document.querySelector('#tools button.on svg');const n=s.querySelector('*');return [getComputedStyle(s).stroke,getComputedStyle(s).fill,getComputedStyle(n).fill,getComputedStyle(n).stroke,getComputedStyle(s.parentElement).color,s.outerHTML.slice(0,160)]})()"))
         # contrast of every theme and of extreme custom colours
         print(await E("""(()=>{const L=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},C=(a,b)=>{const x=L(a),y=L(b);return +((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(1)};

@@ -8,7 +8,7 @@ async def main():
         pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: m.type=='error' and errs.append('C:'+m.text[:160]))
         await pg.goto('file://'+ROOT+'/dist/MakeIt.html'); await pg.wait_for_timeout(1500)
         await pg.screenshot(path='qa/200_start.png')
-        await pg.click('.tc >> nth=2'); await pg.wait_for_timeout(800)
+        await pg.click('.tc >> nth=9'); await pg.wait_for_timeout(800)
         await pg.screenshot(path='qa/201_dark.png')
         for k in ['mdark','mlight','light']:
             await pg.evaluate(f"__ufq.setUITheme('{k}')"); await pg.wait_for_timeout(200); await pg.screenshot(path=f'qa/202_{k}.png')

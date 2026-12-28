@@ -17,7 +17,7 @@ async def main():
                     return await rt.fulfill(body=css,headers={'content-type':'text/css','access-control-allow-origin':'*'})
                 await rt.fulfill(path=F%u.split('/')[-1][:-6],headers={'access-control-allow-origin':'*','content-type':'font/woff2'})
             await c.route('**/fonts.g*/**',r)
-            await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1200); await g.click('.tc >> nth=5'); await W(500)
+            await g.goto('file://'+ROOT+'/dist/MakeIt.html'); await W(1200); await g.click('.tc >> nth=12'); await W(500)
             await E("__mk.setSel([__mk.doc.pages[0].elements[1].id])"); await W(200); await g.click('#toolbar select[data-qk=font]'); await W(200); await g.click('[data-fc="0"]'); await g.select_option('#fpA','2'); await g.fill('#fpQ','ones'); await W(400); await g.screenshot(path=f'qa/37_{md}_pick.png'); await g.keyboard.press('Enter'); await W(900)
             print(md,await E("[__mk.doc.pages[0].elements[1].font,document.querySelector('#toolbar select[data-qk=font]').value,document.fonts.check(\"700 20px 'Onest'\"),getComputedStyle(document.querySelector('#stage .t-text .tx, #stage .el .tx')).fontFamily]")); await g.screenshot(path=f'qa/37_{md}.png')
             async with g.expect_download(timeout=90000) as d: await E("__ufq.runExport('html',[0,1])")

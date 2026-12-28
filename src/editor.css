@@ -274,7 +274,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 .tc{cursor:pointer}
 .tc .tt{border-radius:12px;overflow:hidden;position:relative;outline:2px solid transparent;outline-offset:3px;transition:transform .25s}
 .tc:hover .tt{outline-color:var(--u-acc);transform:translateY(-3px)}
-.tc b{display:block;margin-top:9px;font-size:13.5px}.tc span{font-size:11.5px;color:var(--u-mute)}
+.tc>b{display:block;margin-top:9px;font-size:13.5px}.tc>span{font-size:11.5px;color:var(--u-mute)}
 .thpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 /* overlays */
 #present{position:fixed;inset:0;z-index:180;display:none;background:#000}

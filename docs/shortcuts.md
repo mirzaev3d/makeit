@@ -8,6 +8,7 @@ On a Mac, use `Cmd` for `Ctrl` and `Option` for `Alt`. **Help → Keyboard short
 
 | Shortcut | Command |
 |---|---|
+| `Ctrl+K` | Search commands, pages and templates |
 | `Ctrl+Alt+N` | New document |
 | `Ctrl+O` | Open |
 | `Ctrl+S` | Save |

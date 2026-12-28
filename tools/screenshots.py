@@ -8,7 +8,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP, OUT, PDF = 'file://' + ROOT + '/dist/MakeIt.html', ROOT + '/docs/images/', '/tmp/Concept.pdf'
 
-async def page(b, lang='en', tpl=5, scale=1.5):
+async def page(b, lang='en', tpl=12, scale=1.5):
     ctx = await b.new_context(viewport={'width': 1440, 'height': 810}, device_scale_factor=scale)
     await ctx.add_init_script(f"try{{localStorage.setItem('maket-ui-lang','{lang}')}}catch(e){{}}")
     pg = await ctx.new_page(); pg.errs = []; pg.on('pageerror', lambda e: pg.errs.append(str(e))); pg.set_default_timeout(15000)
