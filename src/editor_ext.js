@@ -770,7 +770,27 @@ async function buildPPTX(idx){
         } else if (e.type === 'chart'){
           const data = e.data || [], pal = MK.palette(doc, view.dark), multi = e.colors === 'multi';
           const cols = multi ? ['accent', 'accent2', 'text', 'text3', 'invAccent', 'text2'].map(k => colorOf(k).hex) : data.map((_, i) => colorOf(i === e.hl ? (e.hlColor || 'accent2') : (e.barColor || 'accent')).hex);
-          slide.addChart(pptx.ChartType.bar, [{name: doc.title || 'Data', labels: data.map(d => String(d.l)), values: data.map(d => +d.v || 0)}], Object.assign({}, box, {barDir: e.kind === 'hbar' ? 'bar' : 'col', chartColors: cols, showValue: e.showV !== false, dataLabelColor: colorOf(e.color || 'text').hex,
+          const rows = [{name: doc.title || 'Data', labels: data.map(d => String(d.l)), values: data.map(d => +d.v || 0)}], ink = colorOf(e.color || 'text').hex, fz = (e.size || 20) * (72 / PXD), mainC = colorOf(e.barColor || 'accent').hex;
+          const unit = e.unit ? `"${(e.unit === '%' ? '' : ' ') + String(e.unit).replace(/"/g, '')}"` : '', fmt = '#,##0' + (e.dec ? '.' + '0'.repeat(e.dec) : '') + unit;
+          if (e.kind === 'pie' || e.kind === 'donut'){
+            const donut = e.kind === 'donut', S2 = colorOf('surface2').hex, A = colorOf('accent').hex, hx = (h, k) => parseInt(h.slice(k, k + 2), 16);
+            const shade = i => { const q = 1 - (i % 6) * 0.14; return [0, 2, 4].map(k => Math.round(hx(A, k) * q + hx(S2, k) * (1 - q)).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+            const many = ['accent', 'accent2', 'text', 'text3', 'invAccent', 'text2'].map(k => colorOf(k).hex), pie = data.map((_, i) => e.colors === 'single' ? shade(i) : many[i % many.length]);
+            const lum = h => 0.3 * hx(h, 0) + 0.59 * hx(h, 2) + 0.11 * hx(h, 4), tot = data.reduce((a, d) => a + Math.max(0, +d.v || 0), 0) || 1, light = data.reduce((a, d, i) => a + Math.max(0, +d.v || 0) / tot * lum(pie[i]), 0) > 150;
+            const side = Math.min(box.w * 0.55, box.h * 0.96), L = {x: 0.01, y: (box.h - side) / 2 / box.h, w: side / box.w, h: side / box.h};
+            slide.addChart(donut ? pptx.ChartType.doughnut : pptx.ChartType.pie, rows, Object.assign({}, box, {chartColors: pie, layout: L, holeSize: Math.round((e.hole ?? 0.58) * 100), dataBorder: {pt: 1.5, color: colorOf('bg').hex}, showTitle: false,
+              showLegend: true, legendPos: 'r', legendColor: ink, legendFontSize: fz * 0.9, legendFontFace: FACE(e.font), showValue: e.showV !== false && !e.pct, showPercent: e.showV !== false && !!e.pct, showLabel: false, showLeaderLines: false,
+              dataLabelPosition: donut ? undefined : 'inEnd', dataLabelFormatCode: e.pct ? '0%' : fmt, dataLabelColor: light ? '14151A' : 'FFFFFF', dataLabelFontSize: fz * 0.75, dataLabelFontBold: true, dataLabelFontFace: FACE(e.font)}));
+            if (donut && e.center) slide.addText(String(e.center), {x: box.x + box.w * L.x, y: box.y + box.h * L.y, w: side, h: side, align: 'center', valign: 'middle', margin: 0, fontFace: FACE(e.font), fontSize: fz * 1.8, bold: true, color: ink});
+          } else if (e.kind === 'line' || e.kind === 'area'){
+            const line = {chartColors: [mainC], lineSize: (e.lineW || 5) * (72 / PXD), lineSmooth: e.smooth !== false && data.length > 2, lineDataSymbol: 'circle', lineDataSymbolSize: 9,
+              showValue: e.showV !== false, dataLabelPosition: 't', dataLabelFormatCode: fmt, dataLabelColor: ink, dataLabelFontSize: fz, dataLabelFontFace: FACE(e.font)};
+            const axes = {valAxisMinVal: 0, valAxisHidden: true, valAxisLineShow: false, valGridLine: e.grid === false ? {style: 'none'} : {color: colorOf('line').hex, size: 0.75}, catGridLine: {style: 'none'}, catAxisLabelColor: ink, catAxisLabelFontSize: fz, catAxisLabelFontFace: FACE(e.font), showLegend: false};
+            /* an area chart has no line or markers of its own in PowerPoint, so the line is drawn over it */
+            if (e.kind === 'area') slide.addChart([{type: pptx.ChartType.area, data: rows, options: {chartColors: [mainC], chartColorsOpacity: 30, showValue: false}}, {type: pptx.ChartType.line, data: rows.map(o => ({...o})), options: Object.assign({}, line, {lineSmooth: false})}], Object.assign({}, box, axes));
+            else slide.addChart(pptx.ChartType.line, rows, Object.assign({}, box, line, axes));
+          } else
+          slide.addChart(pptx.ChartType.bar, rows, Object.assign({}, box, {barDir: e.kind === 'hbar' ? 'bar' : 'col', chartColors: cols, showValue: e.showV !== false, dataLabelColor: colorOf(e.color || 'text').hex,
             dataLabelFontSize: (e.size || 20) * 0.4, catAxisLabelColor: colorOf(e.color || 'text').hex, catAxisLabelFontSize: (e.size || 20) * 0.4, catAxisLabelFontFace: FACE(e.font), valAxisHidden: true, valGridLine: {style: 'none'}, catGridLine: {style: 'none'}, barGapWidthPct: 60, showLegend: false, valAxisLineShow: false}));
         }
       } catch(err){ console.warn('pptx element', e.type, err); try { const data = await rasterEl(node, e, null); slide.addImage(Object.assign({data}, box)); } catch(e2){} }

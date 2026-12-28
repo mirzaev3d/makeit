@@ -21,11 +21,11 @@ First release.
 ### Fixed before release
 
 - PNG and JPG export failed when MakeIt was embedded in a site with strict security rules
+- Reopening MakeIt, or opening a template or file, no longer replaces the automatic draft before you edit something
+- Line, area, pie and donut charts keep their kind in PowerPoint export instead of becoming column charts
 
 ### Known limits
 
-- Opening MakeIt twice without clicking **Continue where you left off** replaces the automatic draft
-- PowerPoint export turns line, area, pie and donut charts into column charts
 - AI services with an API key, stock photo search, Google Drive sign-in and live map tiles are not fully tested
 
 [1.0.0]: https://github.com/mirzaev3d/makeit/releases/tag/v1.0.0

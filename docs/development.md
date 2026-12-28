@@ -99,9 +99,10 @@ python3 qa38.py
 | `qa34`, `qa35` | Groups, Replace, export, React Icons |
 | `qa36`, `qa37` | Theme gallery, fonts, icon library |
 | `qa38` | Linked PDF: place, update, undo, reopen, relink |
+| `qa41` | Automatic draft, chart kinds in PowerPoint export |
 | `qa40` | Russian dark interface, permissions, Replace with a PDF |
 
-These scripts print results and save screenshots to `tests/qa/`. They exit with code 0 even when something looks wrong, so read the output. An empty list `[]` means no page errors. Look at the screenshots too.
+These scripts print results and save screenshots to `tests/qa/`. Except for `qa41`, they exit with code 0 even when something looks wrong, so read the output. An empty list `[]` means no page errors. Look at the screenshots too.
 
 To retake the pictures in this guide, run `python3 tools/screenshots.py`.
 

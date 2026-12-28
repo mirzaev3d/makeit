@@ -116,7 +116,7 @@ async function guardOpen(){
     try { const [h] = await window.showOpenFilePicker({types: [{description: 'MakeIt project', accept: {'text/html': ['.html', '.htm'], 'application/json': ['.json']}}]});
       const f = await h.getFile(), txt = await f.text(); let d;
       if (/^\s*</.test(txt)){ const m = txt.match(/<script id="project" type="application\/json">([\s\S]*?)<\/script>/) || txt.match(/<script type="application\/json" id="doc">([\s\S]*?)<\/script>/); d = JSON.parse(m[1]); } else d = JSON.parse(txt);
-      if (!d.pages) throw 0; loadDoc(normalize(d)); closeStart(); if (/\.html?$/i.test(f.name) && /id="project"/.test(txt)){ fileHandle = h; savedName = f.name; } markSaved(); return;
+      if (!d.pages) throw 0; loadFresh(normalize(d)); closeStart(); if (/\.html?$/i.test(f.name) && /id="project"/.test(txt)){ fileHandle = h; savedName = f.name; } markSaved(); return;
     } catch(err){ if (err && err.name === 'AbortError') return; if (err && err.name !== 'SecurityError' && err.name !== 'TypeError'){ toast(t('badFile')); return; } }
   }
   $('#fOpen').value = ''; $('#fOpen').click();

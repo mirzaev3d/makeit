@@ -1220,7 +1220,7 @@ $('#fOpen').addEventListener('change', ev => { const f = ev.target.files[0]; if 
   r.onload = async () => { try { let txt = r.result, d;
       if (/^\s*</.test(txt)){ const m = txt.match(/<script id="project" type="application\/json">([\s\S]*?)<\/script>/) || txt.match(/<script type="application\/json" id="doc">([\s\S]*?)<\/script>/); d = JSON.parse(m[1]); }
       else d = JSON.parse(txt);
-      if (!d.pages) throw 0; loadDoc(normalize(d)); if (window.__afterOpen) window.__afterOpen(f.name, /^\s*</.test(txt)); closeStart(); } catch(e){ toast(t('badFile')); } };
+      if (!d.pages) throw 0; loadFresh(normalize(d)); if (window.__afterOpen) window.__afterOpen(f.name, /^\s*</.test(txt)); closeStart(); } catch(e){ toast(t('badFile')); } };
   r.readAsText(f); });
 
 /* ============ dialogs ============ */
@@ -1371,6 +1371,8 @@ function openStart(){
 }
 function closeStart(){ $('#start').classList.remove('on'); }
 
+/* open a document nobody has edited yet: the saved draft stays until the first change (commit) replaces it */
+const loadFresh = d => { loadDoc(d); clearTimeout(asT); };
 /*@@EXT@@*/
 /* ============ load / boot ============ */
 function loadDoc(d){
@@ -1390,8 +1392,8 @@ function applyUIText(){
 (async function boot(){
   applyUIText(); renderTools();
   let emb = null; try { const s = $('#project').textContent.trim(); if (s && s !== '{}' && !s.startsWith('{{')) emb = JSON.parse(s); } catch(e){}
-  if (emb && emb.pages){ loadDoc(emb); }
-  else { loadDoc(DOC_TEMPLATES[0].make()); openStart(); }
+  if (emb && emb.pages){ loadFresh(emb); }
+  else { loadFresh(DOC_TEMPLATES[0].make()); openStart(); }
   window.__ufq = {openExport, runExport, EXP, setUITheme, togglePanel, toggleFocus, importPDF, placeImages, removeBg, get PANEL(){ return PANEL; }, LAYOUTS, absPts, renderImages, get imgTab(){ return imgTab; }, set imgTab(v){ imgTab = v; }};
   window.__mk = {get doc(){ return doc; }, get sel(){ return sel; }, setSel, goPage, insertKind, setMode, exportHTML, exportPDF, saveEditable, undo, redo, setTool, loadDoc, DOC_TEMPLATES, openStart, closeStart, get cur(){ return cur; }, startEdit, finishEdit};
 })();

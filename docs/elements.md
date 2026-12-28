@@ -40,7 +40,7 @@ The **Design** tab has presets, a header row, a totals row, striped rows, border
 
 There are six kinds: bars, rows, line, area, pie and donut. Click **Edit data** to change values in a small table, or **Paste data** to paste labels and values. The star marks one bar to highlight.
 
-PowerPoint export turns every chart into a column or bar chart. See [PowerPoint](exporting.md#powerpoint).
+Charts stay editable in PowerPoint export. See [PowerPoint](exporting.md#powerpoint) for small differences.
 
 ## Galleries, carousel and before/after
 

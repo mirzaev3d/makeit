@@ -44,7 +44,7 @@ Press `Ctrl+S`. MakeIt saves a **project file** whose name ends in `.makeit.html
 
 ### The automatic draft
 
-MakeIt also keeps a draft of the current document inside the browser. The next time you open the program, a **Continue where you left off** card in the start window brings it back. Click it straight away: if you close MakeIt without doing so, the draft is replaced the next time you open it. Treat the draft as a safety net, not a save: it belongs to this browser on this computer, and clearing the browser's site data deletes it.
+MakeIt also keeps a draft of the current document inside the browser. The next time you open the program, a **Continue where you left off** card in the start window brings it back. The draft holds one document. It stays there until you edit a different document, which then takes its place. Treat the draft as a safety net, not a save: it belongs to this browser on this computer, and clearing the browser's site data deletes it.
 
 ## Open a project again
 

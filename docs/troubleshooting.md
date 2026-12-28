@@ -4,7 +4,7 @@
 
 ## Saving and opening
 
-**My document is gone after reopening MakeIt.** Click the **Continue where you left off** card in the start window to load the draft. If the card is missing or shows another document, the draft was replaced when MakeIt was opened again, the browser's data was cleared, or you are in another browser or a private window. Open your last saved project file instead.
+**My document is gone after reopening MakeIt.** Click the **Continue where you left off** card in the start window to load the draft. If the card is missing or shows another document, you edited another document since then, the browser's data was cleared, or you are in another browser or a private window. Open your last saved project file instead.
 
 **Every save makes a new file.** Your browser can't write to an existing file. Use Chrome or Edge.
 
@@ -41,10 +41,9 @@
 ## Known limits
 
 - MakeIt is made for a computer with a mouse or trackpad.
-- The automatic draft holds one document, and opening MakeIt twice without continuing replaces it.
+- The automatic draft holds one document. Editing another document replaces it.
 - One person edits a file at a time. There is no live collaboration.
 - Text in placed and exported PDF pages can't be edited, selected or searched.
-- PowerPoint export has column and bar charts only.
 - PDF links work on the computer where you made them.
 - When MakeIt is embedded in another website, that site may block maps, stock photos, web video and AI services.
 

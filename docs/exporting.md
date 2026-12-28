@@ -44,7 +44,7 @@ Text, counters, plain shapes, solid and outline buttons, tables, charts and vide
 
 Things to check after exporting:
 
-- **Charts.** Rows become a bar chart, and every other kind becomes a column chart, including line, area, pie and donut. To keep the look of those, export the page as PNG and place the picture.
+- **Charts.** Every kind stays a real chart whose data you can edit in PowerPoint. Small details can differ: rows are listed from bottom to top, lines and areas don't mark the highlighted point, and an area has straight edges.
 - **Fonts.** PowerPoint uses the fonts on the viewer's computer. If a font is missing, it picks another and lines may break differently.
 - **Motion.** With **Animations** on, entrance effects, loops and transitions become the nearest PowerPoint effect. They will not look exactly the same.
 
